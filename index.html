@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corporate Finance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="lib/katex/katex.min.css">
+<script src="lib/katex/katex.min.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaef);--mute:light-dark(#5b6170,#9aa1b0);--rule:light-dark(#e3e5ea,#262b35);--panel:light-dark(#f6f7f9,#161a22);--car:light-dark(#c1121f,#ff5a66);--pru:light-dark(#0b4f8a,#6fb0ee);--grn:light-dark(#1d7a46,#4fcf8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:Literata,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px)}
+h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:10px}
+p{margin:0 0 10px;max-width:70ch}
+.mute{color:var(--mute)}
+.path{font:13px/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;color:var(--mute);margin-top:12px}
+.head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.facts div{background:var(--bg);padding:10px 12px}
+.facts b{display:block;font:600 26px/1.1 Literata,Georgia,serif;color:var(--pru)}
+.facts span{font-size:13px;color:var(--mute)}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-block:1px solid var(--rule);background:var(--bg)}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:6px}
+nav.scroll a:hover{background:var(--panel)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:12px}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{font:500 14px Inter,sans-serif;min-height:40px;padding:0 12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
+.seg button:hover{border-color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--pru);border-color:var(--pru);color:#fff}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--car);outline-offset:2px}
+.sl{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:8px 20px;margin-bottom:14px}
+.sl label{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;font-size:14px;align-items:center}
+.sl output{justify-self:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sl input{grid-column:1/-1;width:100%;accent-color:var(--car);height:28px}
+.plate{display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:16px;border:1px solid var(--rule);padding:12px}
+.fig{position:relative;min-height:440px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+svg text{font:13px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.leg{font-size:14px;font-variant-numeric:tabular-nums}
+.leg h3{font:600 15px Inter,sans-serif;margin:4px 0 8px}
+.leg ol{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.leg li{display:grid;grid-template-columns:18px auto 1fr;gap:6px;align-items:center}
+.leg i{display:block;height:3px;border-radius:2px}
+.leg em{font-style:normal;text-align:right;white-space:nowrap}
+.leg .x{margin-top:10px;color:var(--mute);font-size:13px}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.panel{background:var(--panel)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.gal button{all:unset;cursor:pointer;display:block;border:1px solid var(--rule);background:var(--bg)}
+.gal button:hover{border-color:var(--pru)}
+.gal button:focus-visible{outline:2px solid var(--car)}
+.gal img{display:block;width:100%;aspect-ratio:1377/900;object-fit:cover;background:#fff}
+.gal span{display:block;padding:7px 10px;font-size:14px}
+.gal small{color:var(--mute)}
+.views{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.views img{aspect-ratio:16/10;object-fit:contain}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.py{max-height:560px;overflow:auto;border:1px solid var(--rule)}
+.py img{display:block;width:100%}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:14px}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+code{font:13px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+dialog{border:0;padding:0;max-width:min(1400px,96vw);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0/.78)}
+dialog img{display:block;max-width:100%;max-height:80vh;margin:0 auto;background:#fff}
+.dbar{display:flex;gap:8px;align-items:center;padding:8px 10px;flex-wrap:wrap}
+.dbar span{flex:1;font-size:14px}
+.dbar button{font:500 14px Inter,sans-serif;min-height:44px;min-width:44px;padding:0 12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
+footer{font-size:13px;color:var(--mute)}
+@media(max-width:820px){.head,.two{grid-template-columns:minmax(0,1fr)}.plate{grid-template-columns:minmax(0,1fr)}.leg ol{grid-template-columns:repeat(auto-fill,minmax(9.5em,1fr))}}
+@media(max-width:600px){.fig{min-height:340px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--mute)}}
+.facts{grid-template-columns:1fr 1fr}.seg button[aria-pressed=true]{color:var(--bg)}
+h3{font:600 16px/1.3 Inter,sans-serif;margin:0 0 8px}
+a{color:var(--pru)}
+.neg{color:var(--car)}
+.leg dl{display:grid;grid-template-columns:1fr auto;gap:3px 10px;margin:0}.leg dt{color:var(--mute)}.leg dd{margin:0;text-align:right}
+.k{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 5px 0 0}.k.car{background:var(--car)}.k.pru{background:var(--pru)}.k.grn{background:var(--grn)}
+.scrollx{overflow-x:auto;margin-top:16px}th.n{text-align:right}.scrollx td:first-child{white-space:nowrap}
+.views img{background:var(--panel)}
+.yr{display:flex;gap:6px;align-items:flex-end;margin:14px 0 26px;max-width:760px}.yr div{flex:1;text-align:center;font-size:13px}.yr i{display:block;background:var(--pru)}.yr b{font-weight:500}.yr span{color:var(--mute)}
+@media(max-width:600px){.yr{gap:2px}.yr span{writing-mode:vertical-rl}}
+.work{margin:0;padding-left:1.4em;border-block:1px solid var(--rule);padding-block:16px 6px}.work li{margin-bottom:14px}.work p{margin:0}.tx{overflow-x:auto;overflow-y:hidden;padding:4px 0}.tx .katex-display{margin:.5em 0;text-align:left}.tx .katex-display>.katex{text-align:left}
+nav.scroll button{flex:none;margin-left:auto;font:500 14px Inter,sans-serif;padding:6px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+nav.scroll button:hover{border-color:var(--mute)}
+input:disabled{opacity:.35}
+td.here{font-weight:600;color:var(--pru)}
+.embed header,.embed nav,.embed footer,.embed section,.embed .full,.embed [data-part]{display:none}
+.embed section.on{display:block;padding:4px 2px 12px;background:var(--bg)}.embed [data-part].on{display:block}.embed .part>h2,.embed .part>p{display:none}
+.embed .fig>svg{touch-action:pan-y}.embed .work{padding-left:2em}
+.erst{font:500 14px Inter,sans-serif;min-height:40px;margin-top:14px;padding:0 12px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+</style>
+<script>
+// ?embed=capm|wacc|dcf|cap|vol|sigma|merton|formulas   optional &theme=dark|auto (embeds are light by default)
+{const q=new URLSearchParams(location.search),e=q.get('embed'),t=q.get('theme')||(e?'light':'auto'),r=document.documentElement;
+if(e)r.classList.add('embed');if(t==='light'||t==='dark')r.dataset.theme=t}
+</script>
+</head>
+<body>
+<header class="band"><div class="wrap head">
+  <div>
+    <h1>What a firm must earn, and what that makes it worth</h1>
+    <p class="mute" style="margin-top:14px">One worked example runs through the page. CAPM sets the cost of equity, WACC blends it with debt, DCF turns the WACC into a value, and capital structure shows how the debt level moves both. The last part splits the firm's volatility between equity and debt. Change any input and everything updates.</p>
+  </div>
+  <div class="facts" id="facts"></div>
+</div></header>
+
+<nav class="scroll" aria-label="Sections">
+  <a href="#capm">CAPM</a><a href="#wacc">WACC</a><a href="#dcf">DCF</a><a href="#cap">Capital structure</a><a href="#vol">Volatility</a><a href="#method">Formulas</a><button id="rst">Reset inputs</button>
+</nav>
+
+<section class="band" id="capm"><div class="wrap">
+  <h2>CAPM: the cost of equity</h2>
+  <p class="mute">The line gives the return investors require for each level of market risk. The firm sits on it.</p>
+  <div class="sl" data-in="rf erp bu"></div>
+  <div class="plate"><div class="fig"><svg id="c1" role="img" aria-label="Security market line: return against beta"></svg></div>
+    <div class="leg"><h3>The firm</h3><dl id="l1"></dl></div></div>
+</div></section>
+
+<section class="band panel" id="wacc"><div class="wrap">
+  <h2>WACC: the blended cost of capital</h2>
+  <p class="mute">Each source of money is weighted by its share of firm value. Interest is tax-deductible, so debt counts after tax.</p>
+  <div class="sl" data-in="d T s0 k"></div>
+  <div class="scrollx"><table id="t2"></table></div>
+  <p class="note">The credit spread is an assumption, not market data: base spread + distress × (D/V)³, so borrowing gets expensive quickly at high debt.</p>
+</div></section>
+
+<section class="band" id="dcf"><div class="wrap">
+  <h2>DCF: the value of the firm</h2>
+  <p class="mute">Free cash flow grows at one rate for the forecast years, then at a lower rate forever. Bars show each year's present value, discounted at the WACC.</p>
+  <div class="sl" data-in="f1 g1 N g sh"></div>
+  <div class="plate"><div class="fig"><svg id="c3" role="img" aria-label="Present value of each year's cash flow and the terminal value"></svg></div>
+    <div class="leg"><h3>Value</h3><dl id="l3"></dl><div class="x" id="x3"></div></div></div>
+  <h3 style="margin-top:22px">Value per share if the WACC or terminal growth is different</h3>
+  <div class="scrollx"><table id="t3"></table></div>
+</div></section>
+
+<section class="band panel" id="cap"><div class="wrap">
+  <h2>Capital structure: how much debt</h2>
+  <div class="ctl"><div class="seg" id="mode" role="group" aria-label="Theory"><button data-v="mm0">MM, no taxes</button><button data-v="mm1">MM with taxes</button><button data-v="to">Trade-off: taxes and distress</button></div></div>
+  <p id="mt0"></p>
+  <div class="plate"><div class="fig"><svg id="c4" role="img" aria-label="Cost of equity, cost of debt and WACC against debt share"></svg></div>
+    <div class="leg"><h3 id="h4"></h3><dl id="l4"></dl><div class="x"><span class="k car"></span>Cost of equity<br><span class="k grn"></span>Debt, after tax<br><span class="k pru"></span>WACC<br>Dashed: current debt share</div></div></div>
+  <p class="note"><span class="full">The choice applies to the whole page. </span>Hover or tap the chart to set the debt share. Cash flows are held fixed, so debt changes value only through the WACC.</p>
+</div></section>
+
+<section class="band" id="vol"><div class="wrap">
+  <h2>Volatility: the firm, its equity and its debt</h2>
+  <p>The firm is a portfolio of its own equity and debt, so its volatility comes from both volatilities, their weights and their correlation. It is not a simple weighted average unless the two move in lockstep.</p>
+  <div data-part="sigma">
+  <h3 style="margin-top:22px">Working for σ²<sub>p</sub></h3>
+  <p class="mute">The portfolio p is the firm itself, so σ<sub>p</sub> is the firm volatility, also written σ<sub>V</sub>.</p>
+  <ol class="work" id="wk"></ol>
+  <h3 style="margin-top:22px">From equity and debt to the firm</h3>
+  <div class="sl" data-in="sE sD rho d"></div>
+  <div class="scrollx"><table id="t5"></table></div>
+  <p class="note">Sensitivity is the change in firm volatility per 1 point of that volatility, with weights and correlation fixed. Contribution is volatility × sensitivity; the two add up to the firm's volatility exactly.</p>
+  <h3 style="margin-top:22px">Firm volatility for other equity and debt volatilities</h3>
+  <div class="scrollx"><table id="t6"></table></div>
+  </div><div data-part="merton">
+  <h3 style="margin-top:30px">From the firm to equity and debt (Merton)</h3>
+  <p class="mute">In practice the business sets the firm's volatility, and debt decides who bears it. Equity is a call option on the firm's assets with the debt repayment as strike. Debt holders own the rest.</p>
+  <h3 style="margin-top:22px">Working for σ<sub>E</sub> and σ<sub>D</sub></h3>
+  <p class="mute">K is the debt repayment due at time T, r the risk-free rate, N the standard normal distribution function and φ its density.</p>
+  <ol class="work" id="mk"></ol>
+  <h3 style="margin-top:22px">Equity and debt volatility as debt rises</h3>
+  <div class="sl" data-in="sV Tm d"></div>
+  <div class="plate"><div class="fig"><svg id="c5" role="img" aria-label="Equity, debt and firm volatility against debt share"></svg></div>
+    <div class="leg"><h3 id="h5"></h3><dl id="l5"></dl><div class="x"><span class="k car"></span>Equity<br><span class="k grn"></span>Debt<br><span class="k pru"></span>Firm<br>Dashed: current debt share</div><div class="ctl full" style="margin-top:12px"><div class="seg"><button id="useM">Use these above</button></div></div></div></div>
+  <p class="note">Merton assumes one zero-coupon debt issue, lognormal firm value, no taxes and default only at maturity. Equity and debt are then driven by the same shock, so ρ = 1 at each instant and σ<sub>V</sub> = (E/V) σ<sub>E</sub> + (D/V) σ<sub>D</sub>. Interest rates are fixed too, so traded bonds, whose prices also move with rates, are more volatile than the debt shown here.<span class="full"> Its credit spread comes from the model and is separate from the assumed spread in the WACC section.</span></p>
+  </div>
+</div></section>
+
+<section class="band panel" id="method"><div class="wrap">
+  <h2>Formulas</h2>
+  <table class="stack"><thead><tr><th>Quantity</th><th>Formula</th><th>Meaning</th></tr></thead><tbody id="mt"></tbody></table>
+  <p class="note">Levering beta this way (Hamada) assumes riskless debt and a fixed amount of it. Used with a constant debt share it is an approximation, as in most textbook treatments.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">Built 25 December 2026. The firm is an invented example. For learning, not investment advice.</div></footer>
+
+<script>
+{
+const DEF={rf:.04,erp:.05,bu:.9,d:.3,T:.25,s0:.006,k:.12,f1:100,g1:.08,N:5,g:.025,sh:100,sE:.3,sD:.06,rho:.3,sV:.2,Tm:5,mode:'to'};
+let st={...DEF};
+const $=id=>document.getElementById(id),pct=(v,n=1)=>{const s=(Math.abs(v)*100).toFixed(n);return(v<0&&+s?'−':'')+s+'%'},num=(v,n=0)=>v.toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n});
+const IN={rf:['Risk-free rate',0,.08,.0025,v=>pct(v,2)],erp:['Equity risk premium',.02,.09,.0025,v=>pct(v,2)],bu:['Asset beta (no debt)',.2,2,.05,v=>v.toFixed(2)],d:['Debt share D/V',0,.8,.01,v=>pct(v,0)],T:['Tax rate',0,.4,.01,v=>pct(v,0)],s0:['Base credit spread',0,.03,.001,v=>pct(v)],k:['Distress',0,.4,.01,v=>v.toFixed(2)],f1:['Cash flow, year 1 ($m)',10,300,5,v=>num(v)],g1:['Growth, forecast years',-.05,.25,.005,v=>pct(v)],N:['Forecast years',3,10,1,v=>v],g:['Terminal growth',0,.04,.0025,v=>pct(v,2)],sh:['Shares (m)',10,300,5,v=>num(v)],sE:['Equity volatility σE',0,.8,.005,v=>pct(v)],sD:['Debt volatility σD',0,.4,.005,v=>pct(v)],rho:['Correlation ρ',-1,1,.05,v=>v.toFixed(2).replace('-','−')],sV:['Firm volatility σV',.05,.6,.01,v=>pct(v,0)],Tm:['Debt maturity (years)',1,20,1,v=>v]};
+document.querySelectorAll('[data-in]').forEach(b=>b.innerHTML=b.dataset.in.split(' ').map(k=>`<label>${IN[k][0]} <output data-o="${k}"></output><input data-k="${k}" type="range" min="${IN[k][1]}" max="${IN[k][2]}" step="${IN[k][3]}"></label>`).join(''));
+const all=(a,k,f)=>document.querySelectorAll(`[data-${a}="${k}"]`).forEach(f);
+// firm volatility from equity and debt volatility
+function pvol(sE,sD,rho,d){const a=(1-d)*sE,b=d*sD,s=Math.sqrt(Math.max(0,a*a+b*b+2*rho*a*b));return{s,gE:s>1e-9?(1-d)*(a+rho*b)/s:null,gD:s>1e-9?d*(b+rho*a)/s:null}}
+function Nx(x){const z=Math.abs(x);let c;if(z>37)c=0;else{const e=Math.exp(-z*z/2);if(z<7.07106781186547){let b=3.52624965998911e-02*z+0.700383064443688;b=b*z+6.37396220353165;b=b*z+33.912866078383;b=b*z+112.079291497871;b=b*z+221.213596169931;b=b*z+220.206867912376;c=e*b;b=8.83883476483184e-02*z+1.75566716318264;b=b*z+16.064177579207;b=b*z+86.7807322029461;b=b*z+296.564248779674;b=b*z+637.333633378831;b=b*z+793.826512519948;b=b*z+440.413735824752;c=c/b}else{let b=z+0.65;b=z+4/b;b=z+3/b;b=z+2/b;b=z+1/b;c=e/b/2.506628274631}}return x>0?1-c:c}
+// Merton with V = 1; q is the repayment discounted at the risk-free rate
+function mq(q){const v=st.sV*Math.sqrt(st.Tm),d1=(-Math.log(q)+v*v/2)/v,E=Nx(d1)-q*Nx(d1-v),D=1-E;return{q,d1,v,E,D,sE:Nx(d1)/E*st.sV,sD:Nx(-d1)/D*st.sV,sp:-Math.log(D/q)/st.Tm,pd:Nx(v-d1)}}
+function merton(d){if(d<.0005)return{E:1,D:0,sE:st.sV,sD:0,sp:0,pd:0};let a=Math.log(1e-6),b=Math.log(1e6);for(let i=0;i<70;i++){const m=(a+b)/2;mq(Math.exp(m)).D<d?a=m:b=m}return mq(Math.exp((a+b)/2))}
+// costs of capital at debt share d
+function cost(d){const T=st.mode==='mm0'?0:st.T,sp=st.mode==='to'?st.s0+st.k*d**3:0,bl=st.bu*(1+(1-T)*d/(1-d)),re=st.rf+bl*st.erp,rd=st.rf+sp;return{T,sp,bl,re,rd,at:rd*(1-T),w:(1-d)*re+d*rd*(1-T)}}
+function dcf(w,g){if(w-g<.005)return null;const pv=[];let f=st.f1;for(let t=1;t<=st.N;t++){pv.push(f/(1+w)**t);if(t<st.N)f*=1+st.g1}const tv=f*(1+g)/(w-g),ptv=tv/(1+w)**st.N,ev=pv.reduce((a,b)=>a+b,0)+ptv;return{pv,tv,ptv,ev}}
+const share=v=>v&&v.ev*(1-st.d)/st.sh;
+function ticks(a,b,n){const sp=(b-a)/n,m=10**Math.floor(Math.log10(sp)),e=sp/m,s=(e<1.5?1:e<3?2:e<7?5:10)*m,o=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+1e-9;v+=s)o.push(+v.toFixed(8));return o}
+function frame(s,x0,x1,y0,y1,xf,yf,xl,yl){const W=s.clientWidth,H=s.clientHeight,sm=W<520,m={l:sm?48:60,r:14,t:26,b:42},iw=W-m.l-m.r,ih=H-m.t-m.b,X=v=>m.l+(v-x0)/(x1-x0)*iw,Y=v=>m.t+(y1-v)/(y1-y0)*ih;let o='';
+ for(const v of ticks(y0,y1,5))o+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--${Math.abs(v)<1e-9?'mute':'rule'})"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${yf(v)}</text>`;
+ if(xf)for(const v of ticks(x0,x1,sm?4:8))o+=`<text x="${X(v)}" y="${H-m.b+18}" text-anchor="middle">${xf(v)}</text>`;
+ o+=`<text x="${W-m.r}" y="${H-5}" text-anchor="end">${xl}</text><text x="${m.l}" y="14">${yl}</text>`;return{W,H,m,iw,ih,X,Y,o,sm}}
+const dl=(id,r)=>$(id).innerHTML=r.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('');
+const line=(F,p,c,w=2.6)=>`<polyline fill="none" stroke="var(--${c})" stroke-width="${w}" stroke-linejoin="round" points="${p.map(q=>F.X(q[0]).toFixed(1)+','+F.Y(q[1]).toFixed(1)).join(' ')}"/>`;
+const ring=(F,x,y,c)=>`<circle cx="${F.X(x)}" cy="${F.Y(y)}" r="7" fill="var(--${c})" stroke="var(--bg)" stroke-width="2"/>`;
+let c,v,curve;
+function calc(){c=cost(st.d);v=dcf(c.w,st.g);curve=[];for(let i=0;i<=160;i++){const d=i/200;curve.push([d,cost(d)])}}
+function drawCapm(){const s=$('c1');if(!s.clientWidth)return;const xm=Math.max(2,Math.ceil(c.bl*2.2)/2),top=Math.max(.25,st.rf+xm*st.erp+.02),F=frame(s,0,xm,0,top,x=>x.toFixed(1),y=>pct(y,0),'Beta','Return, per year');let o=F.o+line(F,[[0,st.rf],[xm,st.rf+xm*st.erp]],'pru');
+ o+=ring(F,c.bl,c.re,'car')+`<text x="${F.X(c.bl)+10}" y="${F.Y(c.re)-12}" style="fill:var(--car)">The firm</text>`;s.innerHTML=o}
+function drawDcf(){const s=$('c3');if(!s.clientWidth)return;if(!v){s.innerHTML='';return}const all=[...v.pv,v.ptv],n=all.length,F=frame(s,0,n,0,Math.max(...all)*1.1,null,y=>num(y),'Year of cash flow','Present value, $m');let o=F.o;const bw=F.iw/n;
+ all.forEach((p,i)=>{const y=F.Y(p),x=F.X(i)+bw*.14,l=i===n-1;o+=`<rect x="${x}" y="${y}" width="${bw*.72}" height="${Math.max(0,F.Y(0)-y)}" fill="var(--${l?'grn':'pru'})"/><text x="${x+bw*.36}" y="${y-6}" text-anchor="middle" style="fill:var(--ink)">${num(p)}</text><text x="${x+bw*.36}" y="${F.H-F.m.b+18}" text-anchor="middle">${l?(F.sm?'Term.':'Terminal'):i+1}</text>`});s.innerHTML=o}
+function drawCap(){const s=$('c4');if(!s.clientWidth)return;const base=cost(0).re,F=frame(s,0,.8,0,Math.max(base*2.2,.16),x=>pct(x,0),y=>pct(y,0),'Debt share of firm value, D/V','Cost, per year'),cp=`<clipPath id="cq"><rect x="${F.m.l}" y="${F.m.t}" width="${F.iw}" height="${F.ih}"/></clipPath>`;
+ let o=F.o+cp+'<g clip-path="url(#cq)">'+line(F,curve.map(q=>[q[0],q[1].re]),'car')+line(F,curve.map(q=>[q[0],q[1].at]),'grn')+line(F,curve.map(q=>[q[0],q[1].w]),'pru',3.2)+'</g>';
+ o+=`<line x1="${F.X(st.d)}" x2="${F.X(st.d)}" y1="${F.m.t}" y2="${F.m.t+F.ih}" stroke="var(--ink)" stroke-dasharray="4 4" opacity=".6"/>`;
+ if(best&&best.in)o+=ring(F,best.d,best.w,'pru')+`<text x="${F.X(best.d)}" y="${F.Y(best.w)+24}" text-anchor="middle" style="fill:var(--ink)">Lowest WACC</text>`;
+ s.innerHTML=o+`<rect x="${F.m.l}" y="${F.m.t}" width="${F.iw}" height="${F.ih}" fill="transparent"/>`;s._x=px=>(px-F.m.l)/F.iw*.8}
+function drawVol(){const s=$('c5');if(!s.clientWidth)return;const p=[];for(let i=0;i<=80;i++)p.push([i/100,merton(i/100)]);const F=frame(s,0,.8,0,Math.min(1.5,Math.max(...p.map(q=>q[1].sE))*1.08),x=>pct(x,0),y=>pct(y,0),'Debt share of firm value, D/V','Volatility, per year'),m=merton(st.d);
+ s.innerHTML=F.o+`<clipPath id="cv"><rect x="${F.m.l}" y="${F.m.t}" width="${F.iw}" height="${F.ih}"/></clipPath><g clip-path="url(#cv)">`+line(F,p.map(q=>[q[0],q[1].sE]),'car')+line(F,p.map(q=>[q[0],q[1].sD]),'grn')+line(F,[[0,st.sV],[.8,st.sV]],'pru',3.2)+`<line x1="${F.X(st.d)}" x2="${F.X(st.d)}" y1="${F.m.t}" y2="${F.m.t+F.ih}" stroke="var(--ink)" stroke-dasharray="4 4" opacity=".6"/>`+ring(F,st.d,m.sE,'car')+ring(F,st.d,m.sD,'grn')+`</g><rect x="${F.m.l}" y="${F.m.t}" width="${F.iw}" height="${F.ih}" fill="transparent"/>`;s._x=px=>(px-F.m.l)/F.iw*.8}
+const tex=(el,t)=>{if(window.katex)katex.render(t,el,{displayMode:true,throwOnError:false});else el.textContent=t};
+const R=String.raw,WK=[
+['Hold all the equity and all the debt. The weights are their shares of firm value.',R`V=E+D,\qquad w_E=\frac{E}{V},\quad w_D=\frac{D}{V},\quad w_E+w_D=1`],
+['The return on the firm is the weighted sum of the two returns.',R`r_p=w_E\,r_E+w_D\,r_D,\qquad \mu_p=w_E\,\mu_E+w_D\,\mu_D`],
+['Variance is the expected squared deviation from the mean.',R`\begin{aligned}\sigma^2_{p}&=\mathbb{E}\big[(r_p-\mu_p)^2\big]\\&=\mathbb{E}\Big[\big(w_E(r_E-\mu_E)+w_D(r_D-\mu_D)\big)^2\Big]\end{aligned}`],
+['Expand the square. The weights are constants, so they come outside.',R`\begin{aligned}\sigma^2_{p}={}&w^2_{E}\,\mathbb{E}\big[(r_E-\mu_E)^2\big]+w^2_{D}\,\mathbb{E}\big[(r_D-\mu_D)^2\big]\\&+2\,w_E w_D\,\mathbb{E}\big[(r_E-\mu_E)(r_D-\mu_D)\big]\end{aligned}`],
+['The first two expectations are variances. The last is the covariance, which is correlation times both volatilities.',R`\operatorname{Cov}(r_E,r_D)=\rho\,\sigma_E\,\sigma_D`],
+['Substitute to get the result.',R`\boxed{\;\sigma^2_{p}=w^2_{E}\,\sigma^2_{E}+w^2_{D}\,\sigma^2_{D}+2\,w_E w_D\,\rho\,\sigma_E\,\sigma_D\;}`],
+['The same in matrix form, which extends to any number of assets.',R`\sigma^2_{p}=\mathbf{w}^{\top}\Sigma\,\mathbf{w}=\begin{pmatrix}w_E&w_D\end{pmatrix}\begin{pmatrix}\sigma^2_{E}&\rho\,\sigma_E\sigma_D\\\rho\,\sigma_E\sigma_D&\sigma^2_{D}\end{pmatrix}\begin{pmatrix}w_E\\w_D\end{pmatrix}`],
+['With the inputs set below:',null],
+['Differentiate the result for the sensitivities in the table below.',R`\begin{aligned}2\,\sigma_p\frac{\partial\sigma_p}{\partial\sigma_E}&=2\,w^2_{E}\,\sigma_E+2\,w_E w_D\,\rho\,\sigma_D\\[4pt]\frac{\partial\sigma_p}{\partial\sigma_E}&=\frac{w_E\,(w_E\sigma_E+\rho\,w_D\sigma_D)}{\sigma_p},\qquad\frac{\partial\sigma_p}{\partial\sigma_D}=\frac{w_D\,(w_D\sigma_D+\rho\,w_E\sigma_E)}{\sigma_p}\end{aligned}`],
+['Two special cases: lockstep moves, and riskless debt.',R`\begin{aligned}\rho=1&:\quad\sigma_p=w_E\,\sigma_E+w_D\,\sigma_D\\\sigma_D=0&:\quad\sigma_p=w_E\,\sigma_E\;\;\Rightarrow\;\;\sigma_E=\frac{V}{E}\,\sigma_p\end{aligned}`]];
+$('wk').innerHTML=WK.map(x=>`<li><p>${x[0]}</p><div class="tx"></div></li>`).join('');
+const TX=[...$('wk').querySelectorAll('.tx')];WK.forEach((x,i)=>{if(x[1])tex(TX[i],x[1])});
+function workNum(p){const e=1-st.d,d=st.d,a=e*e*st.sE**2,b=d*d*st.sD**2,c=2*e*d*st.rho*st.sE*st.sD,f=(x,n)=>x.toFixed(n),sg=x=>(x<0?'-':'+')+f(Math.abs(x),6);
+ tex(TX[7],R`\begin{aligned}\sigma^2_{p}={}&(${f(e,2)})^2(${f(st.sE,3)})^2+(${f(d,2)})^2(${f(st.sD,3)})^2\\&+2(${f(e,2)})(${f(d,2)})(${f(st.rho,2)})(${f(st.sE,3)})(${f(st.sD,3)})\\={}&${f(a,6)}+${f(b,6)}${sg(c)}=${f(p.s*p.s,6)}\\[4pt]\sigma_p={}&\sqrt{${f(p.s*p.s,6)}}=${f(p.s*100,2)}\%\end{aligned}`)}
+const MK=[
+['Firm value follows geometric Brownian motion with constant volatility.',R`\frac{dV}{V}=\mu\,dt+\sigma_V\,dW`],
+['At maturity the debt is repaid first. Shareholders keep what is left, or walk away with nothing.',R`\begin{aligned}E_T&=\max(V_T-K,\,0)\\D_T&=\min(V_T,\,K)=V_T-E_T\end{aligned}`],
+['Equity is therefore a call on the firm with strike K, priced by Black–Scholes.',R`\begin{aligned}E&=V\,N(d_1)-K e^{-rT}N(d_2)\\[4pt]d_1&=\frac{\ln(V/K)+\left(r+\tfrac12\sigma^2_{V}\right)T}{\sigma_V\sqrt{T}}\\[10pt]d_2&=d_1-\sigma_V\sqrt{T}\end{aligned}`],
+['Debt is the rest of the firm.',R`D=V-E=V\,N(-d_1)+K e^{-rT}N(d_2)`],
+['Differentiate equity with respect to firm value. The two density terms cancel, which leaves the call delta.',R`\begin{aligned}\frac{\partial E}{\partial V}&=N(d_1)+\frac{V\varphi(d_1)-K e^{-rT}\varphi(d_2)}{V\sigma_V\sqrt{T}}=N(d_1)\\[10pt]&\text{because}\quad V\varphi(d_1)=K e^{-rT}\varphi(d_2)\end{aligned}`],
+['Apply Itô’s lemma to E(V, t). Only the last term is random.',R`dE=\left(\frac{\partial E}{\partial t}+\mu V\frac{\partial E}{\partial V}+\tfrac12\sigma^2_{V}V^2\frac{\partial^2E}{\partial V^2}\right)dt+\frac{\partial E}{\partial V}\,\sigma_V V\,dW`],
+['Equity volatility is the random term divided by E.',R`\boxed{\;\sigma_E=\frac{V}{E}\,N(d_1)\,\sigma_V\;}`],
+['Debt works the same way, with the remaining share of each move in V.',R`\begin{array}{l}\displaystyle \frac{\partial D}{\partial V}=1-N(d_1)=N(-d_1)\\[10pt]\boxed{\;\sigma_D=\frac{V}{D}\,N(-d_1)\,\sigma_V\;}\end{array}`],
+['With the current inputs, taking V = 1 and solving for the K that gives the current debt share. The rate r matters only through the present value of K.',null],
+['Check against the portfolio formula. Both are driven by the same dW, so ρ = 1, and the firm’s volatility comes back.',R`\begin{aligned}\sigma^2_{p}&=(w_E\,\sigma_E+w_D\,\sigma_D)^2\\&=\big(N(d_1)\,\sigma_V+N(-d_1)\,\sigma_V\big)^2=\sigma^2_{V}\end{aligned}`],
+['The credit spread and the risk-neutral default chance come from the same prices.',R`s=-\frac1T\ln\frac{D}{K e^{-rT}},\qquad \mathbb{Q}(V_T<K)=N(-d_2)`]];
+$('mk').innerHTML=MK.map(x=>`<li><p>${x[0]}</p><div class="tx"></div></li>`).join('');
+const MX=[...$('mk').querySelectorAll('.tx')];MK.forEach((x,i)=>{if(x[1])tex(MX[i],x[1])});
+function merNum(m){const f=(x,n)=>x.toFixed(n),V=f(st.sV,3);
+ tex(MX[8],m.q===undefined?R`D=0\quad\Rightarrow\quad\sigma_E=\sigma_V=${f(st.sV*100,2)}\%`:R`\begin{aligned}E&=${f(m.E,2)},\quad D=${f(m.D,2)},\quad K e^{-rT}=${f(m.q,6)}\\[12pt]d_1&=\frac{-\ln(${f(m.q,6)})+\tfrac12(${V})^2(${f(st.Tm,1)})}{${V}\sqrt{${f(st.Tm,1)}}}=${f(m.d1,4)}\\[12pt]\sigma_E&=\frac{${f(Nx(m.d1),6)}}{${f(m.E,2)}}\times${V}=${f(m.sE*100,2)}\%\\[12pt]\sigma_D&=\frac{${f(Nx(-m.d1),6)}}{${f(m.D,2)}}\times${V}=${f(m.sD*100,2)}\%\end{aligned}`)}
+function vol(){const p=pvol(st.sE,st.sD,st.rho,st.d),g=x=>x===null?'n/a':x.toFixed(3).replace('-','−'),k=(x,s)=>x===null?'n/a':pct(x*s,2),row=(n,w,s,x)=>`<tr><td><b>${n}</b></td><td class="n">${pct(w,0)}</td><td class="n">${pct(s)}</td><td class="n">${g(x)}</td><td class="n">${k(x,s)}</td></tr>`;
+ workNum(p);$('t5').innerHTML=`<thead><tr><th>Source</th><th class="n">Weight</th><th class="n">Volatility</th><th class="n">Sensitivity ∂σV/∂σ</th><th class="n">Contribution</th></tr></thead><tbody>${row('Equity',1-st.d,st.sE,p.gE)}${row('Debt',st.d,st.sD,p.gD)}<tr><td><b>Firm</b></td><td class="n">100%</td><td class="n"><b>${pct(p.s,2)}</b></td><td></td><td class="n"><b>${pct(p.s,2)}</b></td></tr><tr><td>If debt were riskless: (E/V) σE</td><td></td><td class="n">${pct((1-st.d)*st.sE,2)}</td><td></td><td></td></tr><tr><td>Weighted average (ρ = 1)</td><td></td><td class="n">${pct((1-st.d)*st.sE+st.d*st.sD,2)}</td><td></td><td></td></tr></tbody>`;
+ const E=[-.1,-.05,0,.05,.1].map(x=>st.sE+x).filter(x=>x>=-1e-9),D=[-.04,-.02,0,.02,.04].map(x=>st.sD+x).filter(x=>x>=-1e-9),eq=(a,b)=>Math.abs(a-b)<1e-9;
+ $('t6').innerHTML=`<thead><tr><th>Equity vol.</th>${D.map(x=>`<th class="n">debt ${pct(x)}</th>`).join('')}</tr></thead><tbody>${E.map(e=>`<tr><td>${pct(e)}</td>${D.map(x=>`<td class="n${eq(e,st.sE)&&eq(x,st.sD)?' here':''}">${pct(pvol(e,x,st.rho,st.d).s)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+ const m=merton(st.d);merNum(m);$('h5').textContent=`At ${pct(st.d,0)} debt`;dl('l5',[['Equity volatility',pct(m.sE)],['Debt volatility',pct(m.sD,2)],['Firm volatility',pct(st.sV)],['Equity ÷ firm',(m.sE/st.sV).toFixed(2)+'×'],['Credit spread',pct(m.sp,2)],['Default chance*',pct(m.pd)]]);$('l5').insertAdjacentHTML('beforeend','<dt style="grid-column:1/-1;font-size:13px">* risk-neutral, at maturity</dt>');drawVol()}
+let best;
+function render(){
+ calc();let b=curve[0];for(const q of curve)if(q[1].w<b[1].w-1e-9)b=q;const flat=Math.max(...curve.map(q=>q[1].w))-Math.min(...curve.map(q=>q[1].w))<1e-6;best={d:b[0],w:b[1].w,flat,in:!flat&&b[0]>0&&b[0]<.8};
+ for(const k in IN){all('k',k,e=>e.value=st[k]);all('o',k,e=>e.textContent=IN[k][4](st[k]))}
+ all('k','T',e=>e.disabled=st.mode==='mm0');for(const k of['s0','k'])all('k',k,e=>e.disabled=st.mode!=='to');
+ $('mode').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===st.mode));
+ $('facts').innerHTML=[[pct(c.re,2),'cost of equity'],[pct(c.w,2),'WACC'],[v?'$'+num(v.ev)+'m':'n/a','firm value'],[v?'$'+num(share(v),2):'n/a','value per share']].map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('');
+ dl('l1',[['Risk-free rate',pct(st.rf,2)],['Asset beta',st.bu.toFixed(2)],['Equity beta',c.bl.toFixed(2)],['× premium',pct(st.erp,2)],['Cost of equity',`<b>${pct(c.re,2)}</b>`]]);
+ const cl=x=>x<0?' neg':'';
+ $('t2').innerHTML=`<thead><tr><th>Source</th><th class="n">Share</th><th class="n">Cost</th><th class="n">After tax</th><th class="n">Contribution</th></tr></thead><tbody><tr><td><b>Equity</b></td><td class="n">${pct(1-st.d,0)}</td><td class="n">${pct(c.re,2)}</td><td class="n">${pct(c.re,2)}</td><td class="n">${pct((1-st.d)*c.re,2)}</td></tr><tr><td><b>Debt</b> (spread ${pct(c.sp,2)})</td><td class="n">${pct(st.d,0)}</td><td class="n">${pct(c.rd,2)}</td><td class="n">${pct(c.at,2)}</td><td class="n">${pct(st.d*c.at,2)}</td></tr><tr><td><b>WACC</b></td><td class="n">100%</td><td></td><td></td><td class="n"><b>${pct(c.w,2)}</b></td></tr></tbody>`;
+ if(v){dl('l3',[['Forecast years',num(v.ev-v.ptv)],['Terminal value',num(v.ptv)],['Firm value',`<b>${num(v.ev)}</b>`],['Less debt',num(v.ev*st.d)],['Equity value',num(v.ev*(1-st.d))],['Per share',`<b>$${num(share(v),2)}</b>`]]);$('x3').textContent=`$m, except per share. The terminal value is ${pct(v.ptv/v.ev,0)} of the total.`}
+ else{$('l3').innerHTML='';$('x3').textContent='No value: the WACC must be at least 0.5 points above terminal growth.'}
+ const gs=[-.01,-.005,0,.005,.01].map(x=>st.g+x),ws=[-.01,-.005,0,.005,.01].map(x=>c.w+x);
+ $('t3').innerHTML=`<thead><tr><th>WACC</th>${gs.map(g=>`<th class="n">growth ${pct(g,2)}</th>`).join('')}</tr></thead><tbody>${ws.map((w,a)=>`<tr><td>${pct(w,2)}</td>${gs.map((g,b)=>{const q=dcf(w,g);return`<td class="n${a===2&&b===2?' here':''}">${q?'$'+num(share(q),2):'n/a'}</td>`}).join('')}</tr>`).join('')}</tbody>`;
+ $('mt0').textContent=st.mode==='mm0'?'Without taxes or distress, debt is cheaper but makes equity riskier by exactly enough to cancel out. The WACC, and so the firm value, is the same at any debt level.':st.mode==='mm1'?'With taxes only, every extra dollar of debt saves tax, so the WACC keeps falling. Taken literally, the firm should be nearly all debt.':best.in?`Tax savings pull the WACC down until rising credit spreads push it back up. With these inputs the lowest WACC is ${pct(best.w,2)}, at ${pct(best.d,0)} debt.`:best.flat?'With these inputs the WACC does not depend on debt.':best.d===0?'With these inputs credit spreads outweigh the tax saving, so no debt is best.':'With these inputs distress is too mild to stop the tax saving, so the WACC falls across the whole range.';
+ $('h4').textContent=`At ${pct(st.d,0)} debt`;const b0=dcf(best.w,st.g);dl('l4',[['Cost of equity',pct(c.re,2)],['Debt, after tax',pct(c.at,2)],['WACC',pct(c.w,2)],['Firm value',v?'$'+num(v.ev)+'m':'n/a'],...(best.in&&b0?[['At lowest WACC','$'+num(b0.ev)+'m']]:[])]);
+ drawCapm();drawDcf();drawCap();vol()}
+for(const k in IN)all('k',k,x=>x.oninput=e=>{st[k]=+e.target.value;render()});
+$('mode').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.mode=b.dataset.v;render()});
+$('rst').onclick=()=>{st={...DEF};render()};
+const pick=e=>{const s=e.currentTarget;if(!s._x)return;const d=Math.max(0,Math.min(.8,Math.round(s._x(e.clientX-s.getBoundingClientRect().left)*100)/100));if(d!==st.d){st.d=d;render()}};
+for(const i of['c4','c5'])for(const t of['pointermove','pointerdown'])$(i).addEventListener(t,pick);
+$('useM').onclick=()=>{const m=merton(st.d);st.sE=m.sE;st.sD=m.sD;st.rho=1;render()};
+const ro=new ResizeObserver(()=>{drawCapm();drawDcf();drawCap();drawVol()});['c1','c3','c4','c5'].forEach(i=>ro.observe($(i)));
+const rows=(id,l,h)=>$(id).innerHTML=l.map(r=>`<tr>${r.map((x,i)=>`<td data-l="${h[i]}">${x}</td>`).join('')}</tr>`).join('');
+rows('mt',[['Cost of equity (CAPM)','Re = Rf + βe × ERP','Return shareholders require for the market risk they bear'],['Equity beta','βe = βa × (1 + (1 − T) × D/E)','Debt magnifies the risk left to shareholders'],['WACC','E/V × Re + D/V × Rd × (1 − T)','Average cost of all the money in the firm'],['Firm value','Σ FCFt / (1 + WACC)^t + TV / (1 + WACC)^N','Present value of forecast and terminal cash flows'],['Terminal value','TV = FCFN × (1 + g) / (WACC − g)','Value at year N of cash flows growing at g forever'],['MM with taxes','WACC = Ra × (1 − T × D/V)','Ra is the cost of capital with no debt; holds when Rd = Rf'],['Firm volatility','σV² = (E/V)²σE² + (D/V)²σD² + 2(E/V)(D/V)ρσEσD','Equity and debt as a two-asset portfolio'],['Sensitivity to equity volatility','∂σV/∂σE = (E/V) × ((E/V)σE + ρ(D/V)σD) / σV','Close to E/V when debt is safe'],['Sensitivity to debt volatility','∂σV/∂σD = (D/V) × ((D/V)σD + ρ(E/V)σE) / σV','Close to ρ × D/V when debt is safe'],['Equity volatility (Merton)','σE = N(d1) × (V/E) × σV','Leverage magnifies firm volatility'],['Debt volatility (Merton)','σD = N(−d1) × (V/D) × σV','Rises as default becomes likely']],['Quantity','Formula','Meaning']);
+render();
+let root=document.documentElement;
+const view=new URLSearchParams(location.search).get('embed');
+if(view){
+ const part=document.querySelector(`[data-part="${CSS.escape(view)}"]`),sec=part?part.closest('section'):$({formulas:'method'}[view]||view);
+ if(!sec||sec.tagName!=='SECTION'){document.documentElement.classList.remove('embed')}
+ else{root=sec;sec.classList.add('on');
+  if(part){part.classList.add('on');part.parentNode.classList.add('part')}else sec.querySelectorAll('[data-part]').forEach(x=>x.classList.add('on'));
+  if(sec.querySelector('.sl,#mode')){const b=document.createElement('button');b.className='erst';b.textContent='Reset inputs';b.onclick=()=>$('rst').click();sec.querySelector('.wrap').append(b)}
+  render();
+ }
+}
+if(parent!==window){
+ // tell the host page how tall this is; keep sending for 20 s and answer requests, in case the host's script starts late
+ const send=()=>parent.postMessage({type:'cf-height',height:Math.ceil(root.getBoundingClientRect().height)},'*');
+ new ResizeObserver(send).observe(root);addEventListener('load',send);send();
+ let n=0;const iv=setInterval(()=>{send();if(++n>=40)clearInterval(iv)},500);
+ addEventListener('message',e=>{if(e.source===parent&&e.data&&e.data.type==='cf-get')send()});
+ document.querySelectorAll('nav.scroll a').forEach(x=>x.addEventListener('click',e=>{const t=document.querySelector(x.getAttribute('href'));if(!t)return;e.preventDefault();parent.postMessage({type:'cf-scroll',y:Math.round(t.getBoundingClientRect().top+scrollY)},'*')}));
+}
+}
+</script>
+</body>
+</html>
